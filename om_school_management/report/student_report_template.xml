@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_student_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center">
+                            <h2>Student Information Report</h2>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-9">
+                                <h3><span t-field="student.name"/></h3>
+                                <p><strong>Admission Number:</strong> <span t-field="student.admission_number"/></p>
+                            </div>
+                            <div class="col-3">
+                                <img t-if="student.photo" t-att-src="image_data_uri(student.photo)" style="max-height: 150px;"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4>Personal Information</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Date of Birth:</strong></td>
+                                        <td><span t-field="student.date_of_birth"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Age:</strong></td>
+                                        <td><span t-field="student.age"/> years</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Gender:</strong></td>
+                                        <td><span t-field="student.gender"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Blood Group:</strong></td>
+                                        <td><span t-field="student.blood_group"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Nationality:</strong></td>
+                                        <td><span t-field="student.nationality"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h4>Academic Information</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Class:</strong></td>
+                                        <td><span t-field="student.class_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Academic Year:</strong></td>
+                                        <td><span t-field="student.academic_year_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Admission Date:</strong></td>
+                                        <td><span t-field="student.admission_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Status:</strong></td>
+                                        <td><span t-field="student.state"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Attendance %:</strong></td>
+                                        <td><span t-field="student.attendance_percentage"/>%</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <h4>Contact Information</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td><span t-field="student.email"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phone:</strong></td>
+                                        <td><span t-field="student.phone"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mobile:</strong></td>
+                                        <td><span t-field="student.mobile"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h4>Address</h4>
+                                <div>
+                                    <span t-field="student.street"/><br/>
+                                    <span t-field="student.street2"/><br/>
+                                    <span t-field="student.city"/>, <span t-field="student.state_id"/> <span t-field="student.zip"/><br/>
+                                    <span t-field="student.country_id"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h4>Parent/Guardian Information</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Relation</th>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Occupation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Father</td>
+                                            <td><span t-field="student.father_name"/></td>
+                                            <td><span t-field="student.father_phone"/></td>
+                                            <td><span t-field="student.father_email"/></td>
+                                            <td><span t-field="student.father_occupation"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mother</td>
+                                            <td><span t-field="student.mother_name"/></td>
+                                            <td><span t-field="student.mother_phone"/></td>
+                                            <td><span t-field="student.mother_email"/></td>
+                                            <td><span t-field="student.mother_occupation"/></td>
+                                        </tr>
+                                        <tr t-if="student.guardian_name">
+                                            <td>Guardian</td>
+                                            <td><span t-field="student.guardian_name"/></td>
+                                            <td><span t-field="student.guardian_phone"/></td>
+                                            <td><span t-field="student.guardian_email"/></td>
+                                            <td><span t-field="student.guardian_relation"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h4>Fee Details</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Total Fees:</strong></td>
+                                        <td><span t-field="student.total_fees"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Paid Fees:</strong></td>
+                                        <td><span t-field="student.paid_fees"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Pending Fees:</strong></td>
+                                        <td><span t-field="student.pending_fees"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

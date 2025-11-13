@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Attendance Tree View -->
+    <record id="view_school_attendance_tree" model="ir.ui.view">
+        <field name="name">school.attendance.tree</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance">
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="state" decoration-success="state == 'present'" decoration-danger="state == 'absent'" decoration-warning="state == 'late'"/>
+                <field name="teacher_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Attendance Form View -->
+    <record id="view_school_attendance_form" model="ir.ui.view">
+        <field name="name">school.attendance.form</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <header>
+                    <button name="action_mark_present" string="Mark Present" type="object" class="oe_highlight"/>
+                    <button name="action_mark_absent" string="Mark Absent" type="object"/>
+                    <button name="action_mark_late" string="Mark Late" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="teacher_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="remarks" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Attendance Search View -->
+    <record id="view_school_attendance_search" model="ir.ui.view">
+        <field name="name">school.attendance.search</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <search string="Search Attendance">
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="date"/>
+                <filter string="Today" name="today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="This Week" name="this_week" domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <filter string="This Month" name="this_month" domain="[('date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <filter string="Present" name="present" domain="[('state', '=', 'present')]"/>
+                <filter string="Absent" name="absent" domain="[('state', '=', 'absent')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Student" name="student" context="{'group_by': 'student_id'}"/>
+                    <filter string="Class" name="class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Date" name="date" context="{'group_by': 'date'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Attendance Action -->
+    <record id="action_school_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance Records</field>
+        <field name="res_model">school.attendance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Attendance Records Found
+            </p>
+        </field>
+    </record>
+
+    <!-- Attendance Sheet Tree View -->
+    <record id="view_school_attendance_sheet_tree" model="ir.ui.view">
+        <field name="name">school.attendance.sheet.tree</field>
+        <field name="model">school.attendance.sheet</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance Sheets">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="class_id"/>
+                <field name="teacher_id"/>
+                <field name="state" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Attendance Sheet Form View -->
+    <record id="view_school_attendance_sheet_form" model="ir.ui.view">
+        <field name="name">school.attendance.sheet.form</field>
+        <field name="model">school.attendance.sheet</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Sheet">
+                <header>
+                    <button name="action_load_students" string="Load Students" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_confirm" string="Confirm Attendance" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_set_draft" string="Set to Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="class_id"/>
+                        </group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="teacher_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Attendance Lines">
+                            <field name="attendance_line_ids">
+                                <tree editable="bottom">
+                                    <field name="student_id"/>
+                                    <field name="state"/>
+                                    <field name="remarks"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Attendance Sheet Action -->
+    <record id="action_school_attendance_sheet" model="ir.actions.act_window">
+        <field name="name">Attendance Sheets</field>
+        <field name="res_model">school.attendance.sheet</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Attendance Sheet
+            </p>
+        </field>
+    </record>
+</odoo>

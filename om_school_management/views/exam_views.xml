@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Exam Tree View -->
+    <record id="view_school_exam_tree" model="ir.ui.view">
+        <field name="name">school.exam.tree</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <tree string="Examinations">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="exam_type"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="exam_date"/>
+                <field name="total_marks"/>
+                <field name="state" decoration-info="state == 'draft'" decoration-warning="state == 'scheduled'" decoration-success="state == 'completed'" decoration-muted="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Exam Form View -->
+    <record id="view_school_exam_form" model="ir.ui.view">
+        <field name="name">school.exam.form</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <form string="Examination">
+                <header>
+                    <button name="action_schedule" string="Schedule" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_complete" string="Mark as Completed" type="object" class="oe_highlight" invisible="state != 'scheduled'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['completed', 'cancelled']"/>
+                    <button name="action_set_draft" string="Set to Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Exam Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="exam_type"/>
+                            <field name="class_id"/>
+                            <field name="subject_id"/>
+                        </group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="academic_term_id"/>
+                            <field name="exam_date"/>
+                            <field name="exam_time"/>
+                            <field name="teacher_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="total_marks"/>
+                            <field name="passing_marks"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Grades">
+                            <field name="grade_ids">
+                                <tree>
+                                    <field name="student_id"/>
+                                    <field name="marks_obtained"/>
+                                    <field name="total_marks"/>
+                                    <field name="percentage"/>
+                                    <field name="grade"/>
+                                    <field name="result"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Exam Search View -->
+    <record id="view_school_exam_search" model="ir.ui.view">
+        <field name="name">school.exam.search</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <search string="Search Exams">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="exam_date"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Class" name="class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Subject" name="subject" context="{'group_by': 'subject_id'}"/>
+                    <filter string="Exam Type" name="exam_type" context="{'group_by': 'exam_type'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Exam Date" name="exam_date" context="{'group_by': 'exam_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Exam Action -->
+    <record id="action_school_exam" model="ir.actions.act_window">
+        <field name="name">Examinations</field>
+        <field name="res_model">school.exam</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Examination
+            </p>
+        </field>
+    </record>
+</odoo>

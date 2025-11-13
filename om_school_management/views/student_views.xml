@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Student Tree View -->
+    <record id="view_school_student_tree" model="ir.ui.view">
+        <field name="name">school.student.tree</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <tree string="Students">
+                <field name="admission_number"/>
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="mobile"/>
+                <field name="state" decoration-info="state == 'draft'" decoration-success="state == 'active'" decoration-warning="state == 'admitted'" decoration-muted="state == 'alumni'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Student Form View -->
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_admit" string="Admit" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_activate" string="Activate" type="object" class="oe_highlight" invisible="state != 'admitted'"/>
+                    <button name="action_make_alumni" string="Make Alumni" type="object" invisible="state != 'active'"/>
+                    <button name="action_terminate" string="Terminate" type="object" invisible="state in ['alumni', 'terminated']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,admitted,active"/>
+                </header>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Student Name"/>
+                        </h1>
+                        <h3>
+                            <field name="admission_number" readonly="1"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Personal Information">
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="blood_group"/>
+                            <field name="nationality"/>
+                            <field name="religion"/>
+                            <field name="category"/>
+                        </group>
+                        <group string="Academic Information">
+                            <field name="academic_year_id"/>
+                            <field name="class_id"/>
+                            <field name="admission_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Contact Information">
+                            <group>
+                                <group string="Contact Details">
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                    <field name="mobile"/>
+                                </group>
+                                <group string="Address">
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="state_id"/>
+                                    <field name="zip"/>
+                                    <field name="country_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Parent/Guardian Information">
+                            <group>
+                                <group string="Father Details">
+                                    <field name="father_name"/>
+                                    <field name="father_phone"/>
+                                    <field name="father_email"/>
+                                    <field name="father_occupation"/>
+                                </group>
+                                <group string="Mother Details">
+                                    <field name="mother_name"/>
+                                    <field name="mother_phone"/>
+                                    <field name="mother_email"/>
+                                    <field name="mother_occupation"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Guardian Details">
+                                    <field name="guardian_name"/>
+                                    <field name="guardian_phone"/>
+                                    <field name="guardian_email"/>
+                                    <field name="guardian_relation"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Attendance">
+                            <group>
+                                <field name="attendance_percentage" widget="progressbar"/>
+                            </group>
+                            <field name="attendance_ids">
+                                <tree>
+                                    <field name="date"/>
+                                    <field name="state"/>
+                                    <field name="remarks"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Grades">
+                            <field name="grade_ids">
+                                <tree>
+                                    <field name="exam_id"/>
+                                    <field name="subject_id"/>
+                                    <field name="marks_obtained"/>
+                                    <field name="total_marks"/>
+                                    <field name="percentage"/>
+                                    <field name="grade"/>
+                                    <field name="result"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Fee Details">
+                            <group>
+                                <group>
+                                    <field name="total_fees"/>
+                                    <field name="paid_fees"/>
+                                    <field name="pending_fees"/>
+                                </group>
+                            </group>
+                            <field name="fee_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="fee_type_id"/>
+                                    <field name="payment_date"/>
+                                    <field name="amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="pending_amount"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Student Search View -->
+    <record id="view_school_student_search" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search string="Search Students">
+                <field name="name"/>
+                <field name="admission_number"/>
+                <field name="class_id"/>
+                <field name="mobile"/>
+                <field name="father_name"/>
+                <field name="mother_name"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Admitted" name="admitted" domain="[('state', '=', 'admitted')]"/>
+                <filter string="Active" name="active_students" domain="[('state', '=', 'active')]"/>
+                <filter string="Alumni" name="alumni" domain="[('state', '=', 'alumni')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Class" name="class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Gender" name="gender" context="{'group_by': 'gender'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Academic Year" name="academic_year" context="{'group_by': 'academic_year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Student Action -->
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_active_students': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Student
+            </p>
+        </field>
+    </record>
+</odoo>

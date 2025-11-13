@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_school_management_root"
+              name="School Management"
+              sequence="10"
+              web_icon="om_school_management,static/description/icon.png"/>
+
+    <!-- Students Menu -->
+    <menuitem id="menu_school_students"
+              name="Students"
+              parent="menu_school_management_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_student_list"
+              name="Students"
+              parent="menu_school_students"
+              action="action_school_student"
+              sequence="10"/>
+
+    <!-- Teachers Menu -->
+    <menuitem id="menu_school_teachers"
+              name="Teachers"
+              parent="menu_school_management_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_teacher_list"
+              name="Teachers"
+              parent="menu_school_teachers"
+              action="action_school_teacher"
+              sequence="10"/>
+
+    <!-- Academic Menu -->
+    <menuitem id="menu_school_academic"
+              name="Academic"
+              parent="menu_school_management_root"
+              sequence="30"/>
+
+    <menuitem id="menu_school_academic_year"
+              name="Academic Years"
+              parent="menu_school_academic"
+              action="action_school_academic_year"
+              sequence="10"/>
+
+    <menuitem id="menu_school_academic_term"
+              name="Academic Terms"
+              parent="menu_school_academic"
+              action="action_school_academic_term"
+              sequence="20"/>
+
+    <menuitem id="menu_school_class"
+              name="Classes"
+              parent="menu_school_academic"
+              action="action_school_class"
+              sequence="30"/>
+
+    <menuitem id="menu_school_subject"
+              name="Subjects"
+              parent="menu_school_academic"
+              action="action_school_subject"
+              sequence="40"/>
+
+    <!-- Attendance Menu -->
+    <menuitem id="menu_school_attendance"
+              name="Attendance"
+              parent="menu_school_management_root"
+              sequence="40"/>
+
+    <menuitem id="menu_school_attendance_sheet"
+              name="Attendance Sheets"
+              parent="menu_school_attendance"
+              action="action_school_attendance_sheet"
+              sequence="10"/>
+
+    <menuitem id="menu_school_attendance_records"
+              name="Attendance Records"
+              parent="menu_school_attendance"
+              action="action_school_attendance"
+              sequence="20"/>
+
+    <!-- Examination Menu -->
+    <menuitem id="menu_school_examination"
+              name="Examinations"
+              parent="menu_school_management_root"
+              sequence="50"/>
+
+    <menuitem id="menu_school_exam"
+              name="Examinations"
+              parent="menu_school_examination"
+              action="action_school_exam"
+              sequence="10"/>
+
+    <menuitem id="menu_school_grade"
+              name="Grades"
+              parent="menu_school_examination"
+              action="action_school_grade"
+              sequence="20"/>
+
+    <menuitem id="menu_school_report_card"
+              name="Report Cards"
+              parent="menu_school_examination"
+              action="action_school_report_card"
+              sequence="30"/>
+
+    <!-- Fee Management Menu -->
+    <menuitem id="menu_school_fees"
+              name="Fee Management"
+              parent="menu_school_management_root"
+              sequence="60"/>
+
+    <menuitem id="menu_school_fee_payment"
+              name="Fee Payments"
+              parent="menu_school_fees"
+              action="action_school_fee_payment"
+              sequence="10"/>
+
+    <menuitem id="menu_school_fee_structure"
+              name="Fee Structures"
+              parent="menu_school_fees"
+              action="action_school_fee_structure"
+              sequence="20"/>
+
+    <menuitem id="menu_school_fee_type"
+              name="Fee Types"
+              parent="menu_school_fees"
+              action="action_school_fee_type"
+              sequence="30"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_school_configuration"
+              name="Configuration"
+              parent="menu_school_management_root"
+              sequence="100"
+              groups="group_school_manager"/>
+
+</odoo>

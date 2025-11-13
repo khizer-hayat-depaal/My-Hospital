@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Class Tree View -->
+    <record id="view_school_class_tree" model="ir.ui.view">
+        <field name="name">school.class.tree</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <tree string="Classes">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="division"/>
+                <field name="teacher_id"/>
+                <field name="academic_year_id"/>
+                <field name="student_count"/>
+                <field name="capacity"/>
+                <field name="available_seats"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Class Form View -->
+    <record id="view_school_class_form" model="ir.ui.view">
+        <field name="name">school.class.form</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <form string="Class">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Class Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="division"/>
+                            <field name="teacher_id"/>
+                            <field name="academic_year_id"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="student_count"/>
+                            <field name="available_seats"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Subjects">
+                            <field name="subject_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="subject_type"/>
+                                    <field name="credit_hours"/>
+                                    <field name="max_marks"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Students">
+                            <field name="student_ids">
+                                <tree>
+                                    <field name="admission_number"/>
+                                    <field name="name"/>
+                                    <field name="gender"/>
+                                    <field name="mobile"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Class Search View -->
+    <record id="view_school_class_search" model="ir.ui.view">
+        <field name="name">school.class.search</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <search string="Search Classes">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="teacher_id"/>
+                <field name="academic_year_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Academic Year" name="academic_year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter string="Class Teacher" name="teacher" context="{'group_by': 'teacher_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Class Action -->
+    <record id="action_school_class" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">school.class</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Class
+            </p>
+        </field>
+    </record>
+</odoo>

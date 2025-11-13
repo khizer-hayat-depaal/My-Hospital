@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_card_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="report_card">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center" style="border-bottom: 2px solid #000; padding-bottom: 15px;">
+                            <h2 style="margin-bottom: 5px;">STUDENT REPORT CARD</h2>
+                            <p style="margin: 0;"><span t-field="report_card.academic_year_id.name"/></p>
+                            <p style="margin: 0;" t-if="report_card.academic_term_id"><span t-field="report_card.academic_term_id.name"/></p>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td width="40%"><strong>Student Name:</strong></td>
+                                        <td><span t-field="report_card.student_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Admission No:</strong></td>
+                                        <td><span t-field="report_card.student_id.admission_number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Class:</strong></td>
+                                        <td><span t-field="report_card.class_id.name"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td width="40%"><strong>Father's Name:</strong></td>
+                                        <td><span t-field="report_card.student_id.father_name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mother's Name:</strong></td>
+                                        <td><span t-field="report_card.student_id.mother_name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Attendance:</strong></td>
+                                        <td><span t-field="report_card.attendance_percentage"/>%</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4 style="background-color: #f0f0f0; padding: 10px;">Academic Performance</h4>
+                                <table class="table table-bordered table-sm">
+                                    <thead style="background-color: #e0e0e0;">
+                                        <tr>
+                                            <th width="5%">S.No</th>
+                                            <th width="25%">Subject</th>
+                                            <th width="20%">Exam</th>
+                                            <th width="15%">Max Marks</th>
+                                            <th width="15%">Marks Obtained</th>
+                                            <th width="10%">Percentage</th>
+                                            <th width="10%">Grade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="report_card.grade_ids" t-as="grade">
+                                            <td><t t-esc="grade_index + 1"/></td>
+                                            <td><span t-field="grade.subject_id.name"/></td>
+                                            <td><span t-field="grade.exam_id.name"/></td>
+                                            <td class="text-center"><span t-field="grade.total_marks"/></td>
+                                            <td class="text-center"><span t-field="grade.marks_obtained"/></td>
+                                            <td class="text-center"><span t-field="grade.percentage"/>%</td>
+                                            <td class="text-center"><span t-field="grade.grade"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot style="background-color: #f0f0f0; font-weight: bold;">
+                                        <tr>
+                                            <td colspan="3" class="text-right">TOTAL</td>
+                                            <td class="text-center"><span t-field="report_card.total_marks"/></td>
+                                            <td class="text-center"><span t-field="report_card.marks_obtained"/></td>
+                                            <td class="text-center"><span t-field="report_card.percentage"/>%</td>
+                                            <td class="text-center"><span t-field="report_card.overall_grade"/></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <table class="table table-sm table-bordered">
+                                    <tr>
+                                        <td width="50%">
+                                            <strong>Overall Result:</strong>
+                                            <span t-field="report_card.overall_result" style="text-transform: uppercase; font-weight: bold;"
+                                                  t-att-style="'color: green;' if report_card.overall_result == 'pass' else 'color: red;'"/>
+                                        </td>
+                                        <td width="50%">
+                                            <strong>Overall Grade:</strong>
+                                            <span t-field="report_card.overall_grade" style="font-weight: bold;"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h5>Grading System:</h5>
+                                <table class="table table-sm table-bordered" style="font-size: 11px;">
+                                    <tr>
+                                        <td width="16.66%"><strong>A+:</strong> 90% and above</td>
+                                        <td width="16.66%"><strong>A:</strong> 80% - 89%</td>
+                                        <td width="16.66%"><strong>B+:</strong> 70% - 79%</td>
+                                        <td width="16.66%"><strong>B:</strong> 60% - 69%</td>
+                                        <td width="16.66%"><strong>C+:</strong> 50% - 59%</td>
+                                        <td width="16.66%"><strong>C:</strong> 40% - 49%</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3" t-if="report_card.teacher_remarks">
+                            <div class="col-12">
+                                <h5>Class Teacher's Remarks:</h5>
+                                <p style="border: 1px solid #ccc; padding: 10px; min-height: 60px;">
+                                    <span t-field="report_card.teacher_remarks"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3" t-if="report_card.principal_remarks">
+                            <div class="col-12">
+                                <h5>Principal's Remarks:</h5>
+                                <p style="border: 1px solid #ccc; padding: 10px; min-height: 60px;">
+                                    <span t-field="report_card.principal_remarks"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 40px;">
+                                    Class Teacher's Signature
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 40px;">
+                                    Principal's Signature
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 40px;">
+                                    Parent's Signature
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
